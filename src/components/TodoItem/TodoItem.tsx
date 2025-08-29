@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { Checkbox, Button } from '../../lib/components';
+import { Checkbox } from '../../components/ui/checkbox';
+import { Button } from '../../components/ui/button';
 import { Todo } from '../../types/Todo';
 import EditTodo from '../EditTodo/EditTodo';
 
@@ -41,9 +42,8 @@ const TodoItem: React.FC<TodoItemProps> = ({
                 todo.completed
                   ? 'line-through text-gray-500 dark:text-gray-400'
                   : ''
-              }`}
+              } cursor-pointer`}
               onClick={() => onToggle(todo.id)}
-              style={{ cursor: 'pointer' }}
             >
               {todo.text}
             </span>

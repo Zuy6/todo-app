@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { Input, Button } from '../../lib/components';
+import { Input } from '../../components/ui/input';
+import { Button } from '../../components/ui/button';
 
 interface AddTodoProps {
   addTodo: (todo: Todo) => void;
@@ -34,7 +35,9 @@ const AddTodo: React.FC<AddTodoProps> = ({ addTodo }) => {
         onChange={(e) => setText(e.target.value)}
         aria-label="Новая задача"
       />
-      {error && <p className="text-sm text-red-500">{error}</p>}
+      {error && (
+        <p className="text-sm text-red-500 dark:text-red-400">{error}</p>
+      )}
       <Button type="submit">Добавить</Button>
     </form>
   );

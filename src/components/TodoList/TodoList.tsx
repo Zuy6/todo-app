@@ -1,11 +1,11 @@
 import React from 'react';
 import {
-  SelectRoot,
+  Select,
   SelectTrigger,
   SelectValue,
   SelectContent,
   SelectItem,
-} from '../../lib/components';
+} from '../../components/ui/select';
 import TodoItem from '../TodoItem/TodoItem';
 import { Todo } from '../../types/Todo';
 
@@ -35,7 +35,7 @@ const TodoList: React.FC<TodoListProps> = ({
   return (
     <div className="mt-4">
       <div className="mb-3">
-        <SelectRoot value={sortBy} onValueChange={setSortBy}>
+        <Select value={sortBy} onValueChange={setSortBy}>
           <SelectTrigger>
             <SelectValue placeholder="Сортировка" />
           </SelectTrigger>
@@ -43,7 +43,7 @@ const TodoList: React.FC<TodoListProps> = ({
             <SelectItem value="newest">Новые сначала</SelectItem>
             <SelectItem value="oldest">Старые сначала</SelectItem>
           </SelectContent>
-        </SelectRoot>
+        </Select>
       </div>
 
       <ul className="border dark:border-gray-700 rounded-md">

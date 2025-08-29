@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { Input, Button } from '../../lib/components';
+import { Input } from '../../components/ui/input';
+import { Button } from '../../components/ui/button';
 
 interface EditTodoProps {
   initialValue: string;

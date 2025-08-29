@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { ThemeProvider, ThemeContext } from './contexts/ThemeContext';
-import { Card, CardHeader, CardTitle, CardContent } from './lib/components';
+import { Card, CardHeader, CardTitle, CardContent } from './components/ui/card';
+import { Switch } from './components/ui/switch';
 import AddTodo from './components/AddTodo/AddTodo';
 import TodoList from './components/TodoList/TodoList';
 import { Todo } from './types/Todo';
@@ -42,22 +43,7 @@ const AppContent: React.FC = () => {
               <CardTitle>Список задач</CardTitle>
               <div className="flex items-center gap-2">
                 <span className="text-sm">Тема</span>
-                <label className="flex items-center cursor-pointer">
-                  <div className="relative">
-                    <input
-                      type="checkbox"
-                      className="sr-only"
-                      checked={darkMode}
-                      onChange={toggleTheme}
-                    />
-                    <div
-                      className={`block w-10 h-6 rounded-full ${darkMode ? 'bg-primary' : 'bg-gray-300'}`}
-                    ></div>
-                    <div
-                      className={`dot absolute left-1 top-1 bg-white w-4 h-4 rounded-full transition ${darkMode ? 'translate-x-4' : ''}`}
-                    ></div>
-                  </div>
-                </label>
+                <Switch checked={darkMode} onCheckedChange={toggleTheme} />
               </div>
             </div>
           </CardHeader>
